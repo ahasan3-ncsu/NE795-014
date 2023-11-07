@@ -1,11 +1,16 @@
 \documentclass{beamer}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{P}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}p{#1}}
+
 \usetheme{CambridgeUS}
 \usecolortheme{beaver}
+\setbeamertemplate{caption}[numbered]
 
 \title[HTGR HX Materials]{Materials for high-temperature gas-cooled reactor
 (HTGR) heat exchangers}
 \author{ATM Jahid Hasan}
-\institute[]{Department of Nuclear Engineering\\NC State University}
+\institute[NCSU]{Department of Nuclear Engineering\\NC State University}
 \date{\today}
 
 \begin{document}
@@ -16,9 +21,364 @@
 \end{frame}
 
 
-\section{Introduction}
-\begin{frame}{Why?}
-	Rationale
+\section{Background}
+
+\subsection{HTGR}
+\begin{frame}{What is HTGR?}
+	\begin{itemize}
+		\item High-temperature gas-cooled reactor
+		\item Gas-cooled nuclear reator that uses uranium fuel and graphite
+			moderator
+		\item All existing reactors use Helium as coolant
+		\item The reactor core can be a prismatic block or a pebble-bed.
+		\item Generation IV VHTRs are the proposed developments of HTGRs
+			that can operate in the range 750-950$^{\circ}$C.
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{HTGR schematic}
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.8\textwidth]{images/htgr.pdf}
+		\caption{HTGR schematic diagram \cite{htgr}.}
+		\label{fig:htgr}
+	\end{figure}
+\end{frame}
+
+\subsection{List of HTGRs}
+\begin{frame}{HTGR reactors}
+	\fontsize{6pt}{8}\selectfont
+	\begin{table}[!ht]
+    \centering
+	\caption{List of constructed HTGRs \cite{beck2011high}.}
+	\label{tab:htgr}
+	\begin{tabular}{llP{1cm}P{1.5cm}lP{1cm}P{1cm}}
+		\toprule
+		Facility name & Country & Commissioned & Shutdown & Fuel type & Outlet
+		temperature (C) & Thermal power (MW) \\
+		\midrule
+		Dragon reactor & United Kingdom & 1965 & 1967 & Prismatic & 750 &
+		21.5 \\
+		Peach Bottom & United States & 1967 & 1988 & Prismatic & 700 - 726 &
+		115 \\
+		AVR  & Germany & 1967 & 1974 & Pebble bed & 950 & 46 \\
+		Fort Saint Vrain & United States & 1979 & 1989 & Prismatic & 777 &
+		842 \\
+        THTR-300 & Germany & 1985 & 1988 & Pebble bed & 750 & 750 \\
+        HTTR & Japan & 1999 & Operational & Prismatic & 850 - 950 & 30 \\
+        HTR-10 & China & 2000 & Operational & Pebble bed & 700 & 10 \\
+        HTR-PM & China & 2021 & Operational & Pebble bed & ~ & ~ \\
+		\bottomrule
+    \end{tabular}
+	\end{table}
+\end{frame}
+
+
+\section{Heat exchangers}
+\begin{frame}{Designs}
+	Many different heat exchanger (HX) designs exist. Some are listed below
+	\cite{mahmoudinezhad2023}.
+	\begin{enumerate}
+		\item Shell and tube
+		\item Plate
+		\item Plate and fin
+		\item Helical coil
+		\item Finned tube
+		\item Printed circuit
+		\item Double-pipe
+		\item Bayonet tube
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{Designs}
+	\begin{figure}
+		\centering
+		\includegraphics[height=5cm]{images/hx_types.png}
+		\caption{Types of heat exchangers and their typical temperature
+		limits \cite{mahmoudinezhad2023}.}
+		\label{fig:types}
+	\end{figure}
+\end{frame}
+
+
+\section{Materials}
+\begin{frame}{Selection criteria}
+	Many properties are considered while choosing a HX material. Some examples
+	are provided below.
+	\begin{enumerate}
+		\item Mechanical properties
+			\begin{itemize}
+				\item Strength
+				\item Creep resistance
+				\item Fatigue
+			\end{itemize}
+		\item Thermal properties
+			\begin{itemize}
+				\item Thermal expansion
+				\item Thermal conductivity
+			\end{itemize}
+		\item Chemical properties
+			\begin{itemize}
+				\item Oxidation
+				\item Corrosion
+			\end{itemize}
+		\item Manufacturability
+			\begin{itemize}
+				\item Machining
+				\item Joining
+			\end{itemize}
+		\item Cost
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{Common materials}
+	Three most common materials for operation at normal temperatures are
+	stainless steel, aluminium, and copper. However, these materials begin
+	showing the following problems above 600$^{\circ}$C.
+	\begin{enumerate}
+		\item Thermal shock
+		\item Degraded strength
+		\item Creep
+		\item Oxidation
+		\item Corrosion
+	\end{enumerate}
+
+	The following materials become better options at high temperatures.
+	\begin{enumerate}
+		\item Iron-based alloys
+		\item Ni-based alloys
+		\item Ceramics
+	\end{enumerate}
+\end{frame}
+
+\subsection{Iron-based alloys}
+\begin{frame}[allowframebreaks]{Iron-based alloys}
+	\begin{itemize}
+		\item Austenitic stainless steel has desirable ductility, formability,
+			tensile strength, hardening rate, yield strength and toughness.
+		\item Ferritic stainless steels are limited to lower temperatures
+			since they have lower strengths at elevated temperatures. They
+			are also less corrosion resistant due to lower Cr content.
+		\item Refractory steels have reinforced oxide layer that lets steel
+			become less rigid and experience plastic deformation. They have
+			high Cr and Ni content and can withstand thermal shock.
+		\item SS316 and SS347 possess proper mechanical features for up to
+			600$^{\circ}$C.
+		\item Low carbon steel has lower tensile strength than ferritic,
+			martensitic, and austenitic steel.
+		\item Type 347 stainless steel (18Cr-10Ni-1Nb) provides oxidation
+			resistance up to 650$^{\circ}$C by creating a thin, adherent
+			chromium oxide (Cr$_2$O$_3$) film. Above 700$^{\circ}$C, film
+			instabilities cause oxidation, cracking with spallation, and Cr
+			depletion. Cracking can accelerate oxidation by breaching the
+			protective layer.
+		\item Some modifications to 347 SS is claimed to increase the
+			operating temperature to 750$^{\circ}$C and also increase its
+			creep resistance. The modified version costs less than twice
+			the standard version.
+		\item HR120 and AL20-25+Nb alloys can sustain cyclic operation and
+			corrosive environments at 650-750$^{\circ}$C.
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{Strength of steels}
+	\begin{figure}
+		\centering
+		\includegraphics[height=5.8cm]{images/steel.png}
+		\caption{Comparison of tensile strength of stainless steels with low
+		carbon alloyed steels at high temperatures \cite{mahmoudinezhad2023}.}
+		\label{fig:steel}
+	\end{figure}
+\end{frame}
+
+\subsection{Ni-based alloys}
+\begin{frame}{Ni-based alloys}
+	\begin{itemize}
+		\item Ni-based alloys show better mechanical and corrosion resistance
+			properties than iron-based ones. They have good compatibility with
+			helium up to 750$^{\circ}$C.
+		\item Inconel alloys, which are a family of austenitic Ni-Cr-based
+			superalloys, are suitable for environments subjected to high
+			pressure, high temperature, and corrosion. Heat treatment and its
+			Cr content makes it ideal for corrosive environments. Additionally,
+			Mo content improves strength, Al content improves oxidation
+			resistance, and Ni content improves corrosion resistance.
+		\item Ni-based alloys are about \$70 per kilogram, whereas ferritic
+			steels are about \$2 per kilogram.
+		\item Alloy 625 is the only alloy that has been used extensively in
+			high-temperature recuperators (a type of HX).
+	\end{itemize}
+\end{frame}
+
+\begin{frame}
+	\fontsize{6pt}{8}\selectfont
+	\begin{table}[]
+	\centering
+	\caption{Thermal properties of Inconel alloys \cite{ohadi2018recent}.}
+	\label{tab:inconel}
+	\begin{tabular}{lp{4cm}p{2cm}p{2cm}}
+	\toprule
+	Alloy     & Assay
+			  & Thermal conductivity (W/m-K)
+			  & Coefficient of thermal expansion \\
+	\midrule
+	Alloy 625 & Ni-balance, Cr-23, Mo-10, Fe-5, minor Cb, Mn, Al, Ti
+			  & 7-25.3
+			  & 12.8-16.2                        \\
+	Alloy 600 & Ni-72, Cr-17, Fe-10, minor C, Mn, Si
+			  & 8.6-16.7
+			  & 8.4-9                            \\
+	Alloy 601 & Ni-63, Cr-25, minor Al, Fe, Mn, Si
+			  & 11.2-27.8
+			  & 7.6-10.18                        \\
+	Alloy 617 & Ni-45, Cr-24, Co-15, Mo-10, minor Al, Fe, Mn, Si
+			  & 13.4-28.7
+			  & 6.4-9.2                          \\
+	Alloy 718 & Ni-55, Cr-21, Cb-5, minor Mo, Ti, Al
+			  & 6.5
+			  & 5.9-8.9                          \\
+	Alloy HX  & Ni-47, Cr-23, Fe-20, Mo-10, minoc C, Mn, W, Cu, P
+			  & 9.1-27.2
+			  & 7.4-9                            \\
+	Alloy X-750 & Ni-70, Cr-16, Fe-9, Ti-2.75, minor Cu, Co, Al
+				& 9.7-23.63
+				& 6.5-9.8                        \\
+	Alloy C-276 & Ni-balanced, Mo-17, Cr-16.5, Fe-7, minor W, Mn
+				& 10.2-19
+				& 5.9-11                         \\
+	\bottomrule
+	\end{tabular}
+	\end{table}
+\end{frame}
+
+\begin{frame}{Allowable stress for alloys}
+	\begin{figure}
+		\centering
+		\includegraphics[height=5cm]{images/temp_stress.png}
+		\caption{Strengths of various iron- and nickel-based alloys showing
+		that most of the materials lose strength at higher temperatures
+		\cite{ohadi2018recent}.}
+		\label{fig:stress}
+	\end{figure}
+\end{frame}
+
+\begin{frame}
+	\begin{figure}
+		\centering
+		\includegraphics[width=12cm]{images/creep.png}
+		\caption{Creep strain vs time for some foils of heat resistant
+		alloys in air at 750C and 100 MPa \cite{aquaro2007high}.}
+		\label{fig:creep}
+	\end{figure}
+\end{frame}
+
+\subsection{Ceramics}
+\begin{frame}[allowframebreaks]{Ceramics}
+	\begin{itemize}
+		\item Ceramic materials have excellent temperature and corrosion
+			resistance. However, they have low pressure containment capability
+			compared to metal HXs.
+		\item Cermaic materials can be divided into two types: (a) monolithic
+			and (b) ceramic matrix composites (CMCs).
+		\item Monolithic ceramic materials have a single constituent, such as
+			silicon carbide, silicon nitride, alumina and zirconia. These are
+			brittle and have low tensile strength. Except for silicon carbide
+			and silicon nitride, other cermaics are prone to thermal shock.
+		\item Silicon carbide has high strength, high hardness, low weight,
+			and low thermal expansion. Silicon carbide is kinetically stable
+			up to 1000$^{\circ}$C. Rapid oxidation begins above that
+			temperature.
+		\item CMCs were developed to improve upon the thermal shock resistance,
+			hardness, and high temperature stability of the monolithic
+			ceramics. CMCs consist of two phases: ceramic fibers, embedded in
+			a matrix phase.
+		\item Common types of CMCs are carbon/carbon, carbon/silicon carbide,
+			and silicon carbide/silicon carbide. The properties of CMCs depend
+			on type of reinforcement, length and diameter ratio, and chemical
+			compatibility.
+		\item The main concerns for ceramics are manufacturability, fabrication
+			and mechanical joining. Unlike metallic components, ceramic
+			components are limited in the type of primary shapes. Joining
+			ceramic components is also a challenge.
+		\item Newer bonding techniques, such as laser welding, have shown
+			promise in joining ceramics.
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{HX materials at different temperatures}
+	\begin{figure}
+		\centering
+		\includegraphics[height=5cm]{images/temp_range.png}
+		\caption{Temperature ranges for heat exchanger materials
+		\cite{ohadi2018recent}.}
+		\label{fig:range}
+	\end{figure}
+\end{frame}
+
+\begin{frame}
+	\fontsize{6pt}{8}\selectfont
+	\begin{table}[]
+	\centering
+	\caption{Thermal properties of ceramic materials \cite{ohadi2018recent}.}
+	\label{tab:ceramic}
+	\begin{tabular}{P{1cm}P{3.5cm}P{1.5cm}P{2cm}P{1cm}}
+	\toprule
+	Ceramic material & Properties
+					 & Maximum operating temperature (C)
+					 & Thermal conductivity (W/m-K)
+					 & Melt point (C) \\
+	\midrule
+	SiC              & Good thermal shock resistance, flexural strength,
+	chemically inert, high thermal conductivity
+					 & 1400
+					 & 3.8-20.7
+					 & 2837           \\
+	Si$_3$N$_4$      & Vulnerable to oxidation at temperatures exceeding 1000C
+					 & 1900
+					 & 10-43
+					 & 1900           \\
+	Al$_2$O$_3$      & Lower thermal shock resistance than SiC and Si3N4
+					 & 1500-1700
+					 & 12-38.5
+					 & 2050           \\
+	ZeO$_2$          & Cannot withstand large thermal gradients, low thermal
+	conductivity in cubic phase
+					 & up to 2400
+					 & 1.7-2.7
+					 & 2700           \\
+	AlN              & Good oxidation resistance and thermal stability
+					 & 1300
+					 & 60-177
+					 & 2200           \\
+	\bottomrule
+	\end{tabular}
+	\end{table}
+\end{frame}
+
+
+\section{Conclusion}
+\begin{frame}{Conclusion}
+	\begin{itemize}
+		\item HTHX design and materials is an area of active research.
+		\item Ni-based alloys are the best solutions for HTHX till now.
+			However, the cost of these alloys is the major concern. Either a
+			cheaper way to fabricate Ni-based alloys needs to be discovered or
+			a better design to allow iron-based alloys needs to be invented.
+		\item Research on ceramics is ongoing. Demonstrations exist in lab
+			settings but reactor operation or commercialization is still far
+			away.
+	\end{itemize}
+\end{frame}
+
+\nocite{dewson2005selection, oh2010design, esch2008state, nestell2015asme,
+dulera2017high, de2020assessment, yan2016nuclear, mcdonald1980heat}
+
+
+\section*{References}
+\begin{frame}[allowframebreaks]{References}
+	\fontsize{8pt}{8}\selectfont
+	\bibliography{ref.bib}
+	\bibliographystyle{unsrt}
 \end{frame}
 
 \end{document}
